@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Library Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f5f9;
+        }
+
+        header {
+            background: #243b55;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background: #141e30;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        .search {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .book {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .cover {
+            height: 150px;
+            background: #dce6f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            border-radius: 5px;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .unavailable {
+            color: red;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        h2 {
+            color: #243b55;
+        }
+
+        footer {
+            background: #141e30;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Digital Library</h1>
+    <p>Welcome to Our Online Library Management System</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#books">Books</a>
+    <a href="#catalog">Catalog</a>
+    <a href="#rules">Library Rules</a>
+</nav>
+
+<div class="container" id="home">
+
+    <h2>Search Books</h2>
+
+    <div class="search">
+        <input type="text" id="search"
+        placeholder="Search book or author..."
+        onkeyup="filterBooks()">
+
+        <select id="category" onchange="filterBooks()">
+            <option value="all">All Categories</option>
+            <option value="Science">Science</option>
+            <option value="Technology">Technology</option>
+            <option value="Fiction">Fiction</option>
+        </select>
+    </div>
+
+    <h2 id="books">Book Categories</h2>
+
+    <div class="grid" id="bookGrid">
+
+        <div class="book" data-category="Science">
+            <div class="cover">🔬</div>
+            <h3>Physics Basics</h3>
+            <p>Author: H.C. Verma</p>
+            <p>Category: Science</p>
+            <p class="available">Available</p>
+        </div>
+
+        <div class="book" data-category="Technology">
+            <div class="cover">💻</div>
+            <h3>Python Programming</h3>
+            <p>Author: Eric Matthes</p>
+            <p>Category: Technology</p>
+            <p class="available">Available</p>
+        </div>
+
+        <div class="book" data-category="Fiction">
+            <div class="cover">📖</div>
+            <h3>Harry Potter</h3>
+            <p>Author: J.K. Rowling</p>
+            <p>Category: Fiction</p>
+            <p class="unavailable">Not Available</p>
+        </div>
+
+        <div class="book" data-category="Science">
+            <div class="cover">🧪</div>
+            <h3>Chemistry</h3>
+            <p>Author: P. Bahadur</p>
+            <p>Category: Science</p>
+            <p class="available">Available</p>
+        </div>
+
+    </div>
+
+    <h2 id="catalog">Book Catalog Information</h2>
+
+    <table>
+        <tr>
+            <th>Book ID</th>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Availability</th>
+        </tr>
+
+        <tr>
+            <td>101</td>
+            <td>Physics Basics</td>
+            <td>H.C. Verma</td>
+            <td>Science</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>102</td>
+            <td>Python Programming</td>
+            <td>Eric Matthes</td>
+            <td>Technology</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>103</td>
+            <td>Harry Potter</td>
+            <td>J.K. Rowling</td>
+            <td>Fiction</td>
+            <td>Not Available</td>
+        </tr>
+
+        <tr>
+            <td>104</td>
+            <td>Chemistry</td>
+            <td>P. Bahadur</td>
+            <td>Science</td>
+            <td>Available</td>
+        </tr>
+    </table>
+
+    <h2 id="rules">Library Rules</h2>
+
+    <ul>
+        <li>Maintain silence inside the library.</li>
+        <li>Return books within 14 days.</li>
+        <li>Do not damage library books.</li>
+        <li>Late returns may result in a fine.</li>
+        <li>Keep the library clean.</li>
+    </ul>
+
+</div>
+
+<footer>
+    <p>© 2026 Digital Library Management System</p>
+</footer>
+
+<script>
+    function filterBooks() {
+        let search = document.getElementById("search")
+            .value.toLowerCase();
+
+        let category = document.getElementById("category")
+            .value;
+
+        let books = document.querySelectorAll(".book");
+
+        books.forEach(book => {
+            let text = book.innerText.toLowerCase();
+            let bookCategory = book.dataset.category;
+
+            if (text.includes(search) &&
+                (category === "all" || category === bookCategory)) {
+                book.style.display = "block";
+            } else {
+                book.style.display = "none";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
